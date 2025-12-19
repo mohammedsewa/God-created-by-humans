@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>God – Created by Humans</title>
+
+<style>
+:root{
+  --bg:#0b0f0c;
+  --bg-soft:#141a16;
+  --text:#f1f1f1;
+  --muted:#b5b5b5;
+  --accent:#7fbf7f;
+}
+
+*{box-sizing:border-box;}
+
+body{
+  margin:0;
+  background:linear-gradient(180deg,#0b0f0c,#121a14);
+  color:var(--text);
+  font-family:"Georgia",serif;
+  line-height:1.85;
+  overflow-x:hidden;
+}
+
+.hero{
+  height:70vh;
+  background:
+    linear-gradient(to bottom,rgba(0,0,0,.15),rgba(11,15,12,.95)),
+    url("Sunrises_and_sunsets_Sky_Clouds_Sun_Rays_of_light_559116_1600x1200.jpg");
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  align-items:flex-end;
+}
+
+
+.hero-inner{
+  padding:50px 24px;
+  max-width:760px;
+  margin:auto;
+}
+
+.hero h1{
+  font-size:2.6rem;
+  font-weight:normal;
+  margin-bottom:12px;
+}
+
+.hero p{
+  color:var(--muted);
+  font-size:1.1rem;
+}
+
+.lang{
+  position:fixed;
+  top:16px;
+  right:18px;
+  font-size:.9rem;
+  opacity:.85;
+  cursor:pointer;
+  z-index:10;
+}
+
+main{
+  max-width:760px;
+  margin:auto;
+  padding:60px 24px 180px;
+  animation:fadeSlide .7s ease;
+}
+
+h2{
+  font-size:1.95rem;
+  font-weight:normal;
+  margin-bottom:28px;
+}
+
+p{
+  font-size:1.18rem;
+  margin-bottom:24px;
+}
+
+.einordnung{
+  background:var(--bg-soft);
+  border-left:3px solid var(--accent);
+  padding:18px;
+  margin:36px 0;
+  color:var(--muted);
+  font-size:1.02rem;
+}
+
+.nav{
+  position:fixed;
+  bottom:0;
+  width:100%;
+  background:rgba(11,15,12,.97);
+  border-top:1px solid #1f2a22;
+  padding:12px 22px 18px;
+}
+
+.progress{
+  height:3px;
+  background:#1f2a22;
+  margin-bottom:12px;
+}
+
+.progress span{
+  display:block;
+  height:100%;
+  width:0%;
+  background:var(--accent);
+  transition:.4s ease;
+}
+
+.nav-btns{
+  display:flex;
+  justify-content:space-between;
+}
+
+.nav-btns button{
+  background:none;
+  border:none;
+  color:var(--text);
+  font-size:1.7rem;
+  opacity:.75;
+}
+
+.nav-btns button:disabled{opacity:.3;}
+
+@keyframes fadeSlide{
+  from{opacity:0;transform:translateY(14px);}
+  to{opacity:1;transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="lang" onclick="toggleLang()">EN / DE</div>
+
+<section class="hero">
+  <div class="hero-inner">
+    <h1 id="title">Gott – Erschaffen von Menschen</h1>
+    <p id="subtitle">Ein philosophischer Essay über Glauben, Wahrheit und menschliche Sinnsuche</p>
+  </div>
+</section>
+
+<main id="content"></main>
+
+<div class="nav">
+  <div class="progress"><span id="bar"></span></div>
+  <div class="nav-btns">
+    <button id="prev">‹</button>
+    <button id="next">›</button>
+  </div>
+</div>
+
+<script>
+let lang="de",i=0,startX=0;
+
+const data={
+de:{
+title:"Gott – Erschaffen von Menschen",
+sub:"Ein philosophischer Essay über Glauben, Wahrheit und menschliche Sinnsuche",
+chapters:[
+{
+t:"Vorwort",
+c:`
+<p>Dieses Essay ist kein Angriff auf religiöse Menschen. Im Gegenteil: Es ist geschrieben aus Respekt. Respekt vor der Disziplin, der Hoffnung, der moralischen Orientierung und der inneren Stärke, die Religion vielen Menschen gibt.</p>
+
+<p>Für unzählige ist Glaube ein Halt in Krisen, ein Sinngeber in Leid und ein moralischer Kompass im Alltag. Genau deshalb wird Atheismus oft als Bedrohung empfunden – nicht, weil er zwingend aggressiv ist, sondern weil er an etwas rührt, das für viele existenziell geworden ist.</p>
+
+<p>Ich verstehe diese Perspektive, weil ich sie selbst einmal hatte. Ich war gläubig, christlich geprägt, und kenne das Gefühl, dass Zweifel sich nicht nur falsch, sondern gefährlich anfühlen.</p>
+
+<p>Dieses Buch will diesen Halt niemandem entreißen. Es will etwas anderes tun: ruhig, logisch und ehrlich untersuchen, ob das, woran wir glauben, wahr ist.</p>
+
+<p>Dabei geht es um eine unbequeme These: Dass Religion – bei aller positiven Wirkung – der größte kollektive Coping-Mechanismus der Menschheit ist. Nicht aus Bosheit entstanden, sondern aus Angst, Hoffnung und dem tiefen Wunsch nach Sinn.</p>
+
+<p>Dass diese Wahrheit schwer auszuhalten ist, macht sie nicht falsch.</p>
+`
+},
+{
+t:"1. Atheismus",
+c:`
+<p>Atheismus bedeutet nicht, dass Religion der Gesellschaft schadet. Historisch hat sie oft stabilisiert, verbunden und moralische Standards gesetzt.</p>
+
+<p>Atheismus behauptet etwas Fundamentaleres und zugleich Einfacheres: Dass es keinen real existierenden, übernatürlichen Schöpfergott gibt – und dass nicht Gott den Menschen, sondern der Mensch Gott erschaffen hat.</p>
+
+<p>Diese Unterscheidung ist entscheidend. Denn man kann anerkennen, dass Religion wirkt, ohne anzunehmen, dass sie wahr ist.</p>
+
+<div class="einordnung">Die Trennung von Wirkung und Wahrheit ist ein Grundprinzip wissenschaftlichen Denkens.</div>
+`
+},
+{
+t:"2. Glaubensformen",
+c:`
+<p>Bevor man über Religion diskutiert, muss man klären, wie geglaubt wird.</p>
+
+<p>Ein wörtlicher (fundamentalistischer) Glaube versteht religiöse Texte als Tatsachen. Gott greift real in die Welt ein, Wunder sind geschehen, Gebote gelten objektiv.</p>
+
+<p>Diese Ebene kollidiert mit Naturwissenschaft, Geschichte und moderner Moral.</p>
+
+<p>Ein symbolischer Glaube versteht Texte als Gleichnisse. Gott steht für Ordnung, Hoffnung oder Moral.</p>
+
+<p>Doch wer Texte symbolisch liest, bewahrt Sinn, verliert Wahrheit.Die Geschichten werden dann zu Lehrstücken, Metaphern, Symbolen – Werkzeuge menschlicher Prägung, um Sinn, Orientierung und moralische Prinzipien zu vermitteln.</p>
+
+<div class="einordnung">Übrig bleibt Philosophie oder Psychologie – kein realer Schöpfer.</div>
+`
+},
+{
+t:"3. Atheismus als Konsequenz",
+c:`
+<p>Jeder Gläubige ist gegenüber fast allen existierenden Göttern bereits Atheist.</p>
+
+<p>Der Atheist tut dasselbe – nur konsequent.(Er verleugnet nur ein Glaube mehr)</p>
+
+<p>Der Unterschied liegt nicht im Denken, sondern im Punkt, an dem Zweifel beendet wird.</p>
+
+<div class="einordnung">Dieses Argument zeigt die strukturelle Nähe von Glauben und Unglauben.</div>
+`
+},
+{
+t:"4. Allwissenheit und Freiheit",
+c:`
+<p>Ein allwissender Gott kennt jede zukünftige Handlung. Echter freier Wille wird damit unmöglich und Freiheit zur Illusion.</p>
+
+<p>Warum erschafft ein Gott einen Menschen, von dem er weiß, dass er sündigen wird, nur um ihn ewig in der Hölle leiden zu lassen</p>
+
+<div class="einordnung">Dieses Spannungsfeld ist als Theodizee-Problem bekannt.</div>
+`
+},
+{
+t:"5. Die Geburtslotterie",
+c:`
+<p>Religiöser Glaube ist statistisch vorhersagbar: Geburtsort, Eltern, Kultur.</p>
+
+<p>Was wäre wenn du an einem anderen Ort, zu einer anderen Zeit geboren und eine komplett andere Religion gelernt bekommen hättest?</p>
+
+<p>Ein gerechter Gott würde Erlösung nicht an Zufälle koppeln und Menschen die sich für die falsche, tausender Religionen entschieden haben, ewig bestrafen</p>
+
+<p>Religion ist keine Erkenntnis – sie ist Prägung.</p>
+
+<div class="einordnung">Soziologische Studien bestätigen diesen Zusammenhang.</div>
+`
+},
+{
+t:"6. Ewige Strafe",
+c:`
+<p>Unendliche Strafe für endliche Fehler widerspricht jedem Gerechtigkeitsprinzip.</p>
+
+<p>Ein liebender Gott, der ewige Qualen verhängt, ist moralisch nicht haltbar.</p>
+`
+},
+{
+t:"7. Warum Glaube bleibt",
+c:`
+<p>Die Annahme, dass Menschen Götter erfunden haben, erklärt religiöse Vielfalt, Wandel, Widersprüche und psychologische Wirkung.</p>
+
+<p>Glaube bleibt, aus Angst vor dem Tod, Angst vor Sinnlosigkeit, Soziale Bindung und Angst vor Zweifel.</p>
+
+<div class="einordnung">Religion wirkt als emotionaler Schutzmechanismus.</div>
+`
+},
+{
+t:"Schluss",
+c:`
+<p>Religion ist verständlich. Sie ist menschlich. Sie ist wirkungsvoll.</p>
+
+<p>Aber sie ist nicht wahr.</p>
+
+<p>Nicht Gott hat den Menschen erschaffen – der Mensch hat Gott erschaffen. Aus Angst, aus Hoffnung und aus dem Wunsch, nicht allein in einer gleichgültigen Welt zu sein.</p>
+
+<p>Diese Erkenntnis nimmt nichts von unserer Würde. Sie legt sie in unsere eigenen Hände.</p>
+`
+}
+]
+},
+en:{
+title:"God – Created by Humans",
+sub:"A philosophical essay on belief, truth, and human meaning",
+chapters:[
+{
+t:"Preface",
+c:`
+<p>This essay is not an attack on religious people. On the contrary: it is written out of respect. Respect for the discipline, the hope, the moral guidance, and the inner strength that religion gives to many people.</p> 
+<p>For countless people, faith is a support in crises, a meaning-giver in suffering, and a moral compass in everyday life. That is exactly why atheism is often perceived as a threat – not because it is necessarily aggressive, but because it touches something that has become existential for many.</p> 
+<p>I understand this perspective because I once had it myself. I was religious, influenced by Christianity, and I know the feeling that doubt feels not only wrong but dangerous.</p> <p>This book does not want to take this support away from anyone. It wants to do something else: calmly, logically, and honestly examine whether what we believe is true.</p> 
+<p>It concerns an uncomfortable thesis: That religion – despite all its positive effects – is humanity’s greatest collective coping mechanism. Not born out of malice, but out of fear, hope, and the deep desire for meaning.</p> 
+<p>The fact that this truth is hard to bear does not make it false.</p>
+`
+},
+{
+t:"1. Atheism",
+c:`
+<p>Atheism does not mean that religion harms society. Historically, it has often stabilized, connected, and set moral standards.</p> 
+<p>Atheism asserts something more fundamental and at the same time simpler: that there is no actually existing, supernatural creator god – and that it is not God who created humans, but humans who created God.</p> 
+<p>This distinction is crucial. Because one can acknowledge that religion has effects without assuming that it is true.</p> 
+<div class="einordnung">The separation of effect and truth is a fundamental principle of scientific thinking.</div>
+`
+},
+{
+t:"2. Forms of Belief",
+c:`
+<p>Before discussing religion, one must clarify how belief is held.</p> 
+<p>A literal (fundamentalist) belief understands religious texts as facts. God intervenes in the world in reality, miracles have happened, commandments are objectively valid.</p> 
+<p>This level clashes with natural science, history, and modern morality.</p> <p>A symbolic belief understands texts as allegories. God stands for order, hope, or morality.</p> 
+<p>But whoever reads texts symbolically preserves meaning, loses truth. The stories then become lessons, metaphors, symbols – tools of human shaping to convey meaning, orientation, and moral principles.</p> 
+<div class="einordnung">What remains is philosophy or psychology – no real creator.</div>
+`
+},
+{
+t:"3. Consistency",
+c:`
+<p>Every believer is already an atheist toward almost all existing gods.</p> 
+<p>The atheist does the same – only consistently. (He only denies one more belief.)</p> 
+<p>The difference does not lie in thinking, but in the point at which doubt ends.</p> 
+<div class="einordnung">This argument shows the structural closeness of belief and disbelief.</div>
+`
+},
+{
+t:"4. Freedom",
+c:`
+<p>An all-knowing God knows every future action. True free will is thus impossible and freedom becomes an illusion.</p> 
+<p>Why does a God create a human whom He knows will sin, only to let him suffer eternally in hell?</p> 
+<div class="einordnung">This tension is known as the problem of theodicy.</div>
+`
+},
+{
+t:"5. Birth Lottery",
+c:`
+<p>Religious belief is statistically predictable: place of birth, parents, culture.</p> 
+<p>What if you had been born in another place, at another time, and taught a completely different religion?</p> 
+<p>A just God would not tie salvation to chance and punish people eternally who chose the “wrong” of thousands of religions.</p> 
+<p>Religion is not knowledge – it is conditioning.</p> 
+<div class="einordnung">Sociological studies confirm this connection.</div>
+`
+},
+{
+t:"6. Eternal Punishment",
+c:`
+<p>Infinite punishment for finite mistakes contradicts any principle of justice.</p> 
+<p>A loving God who imposes eternal torment is morally untenable.</p>
+`
+},
+{
+t:"7. Why Faith Persists",
+c:`
+<p>The assumption that humans invented gods explains religious diversity, change, contradictions, and psychological effects.</p> 
+<p>Faith remains, out of fear of death, fear of meaninglessness, social bonding, and fear of doubt.</p> 
+<div class="einordnung">Religion functions as an emotional defense mechanism.</div>
+`
+},
+{
+t:"Conclusion",
+c:`
+<p>Religion is understandable. It is human. It is effective.</p> 
+<p>But it is not true.</p> 
+<p>It was not God who created humans – humans created God. Out of fear, out of hope, and out of the desire not to be alone in an indifferent world.</p> 
+<p>This realization takes nothing away from our dignity. It places it in our own hands.</p>
+`
+}
+]
+}
+};
+
+const content=document.getElementById("content");
+const bar=document.getElementById("bar");
+
+function render(){
+  document.getElementById("title").innerText=data[lang].title;
+  document.getElementById("subtitle").innerText=data[lang].sub;
+  content.innerHTML=`<h2>${data[lang].chapters[i].t}</h2>${data[lang].chapters[i].c}`;
+  bar.style.width=((i+1)/data[lang].chapters.length*100)+"%";
+  prev.disabled=i===0;
+  next.disabled=i===data[lang].chapters.length-1;
+}
+
+prev.onclick=()=>{i--;render();}
+next.onclick=()=>{i++;render();}
+function toggleLang(){lang=lang==="de"?"en":"de";i=0;render();}
+
+document.addEventListener("touchstart",e=>startX=e.touches[0].clientX);
+document.addEventListener("touchend",e=>{
+ let dx=e.changedTouches[0].clientX-startX;
+ if(dx<-60 && i<data[lang].chapters.length-1){i++;render();}
+ if(dx>60 && i>0){i--;render();}
+});
+
+render();
+</script>
+
+</body>
+</html>
